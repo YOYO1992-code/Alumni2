@@ -34,19 +34,40 @@
         <h2>ระบบติดตามศิษย์เก่า</h2>
         <p class="subtitle">Alumni Tracking System</p>
         <div id="loginError" class="alert-error hidden"></div>
-        <div class="form-group">
+       <div class="form-group">
           <label for="inpUser">ชื่อผู้ใช้งาน</label>
           <input
             type="text"
             id="inpUser"
+            class="login-input"
             placeholder="กรอก username"
             autocomplete="off"
           />
         </div>
+
         <div class="form-group">
           <label for="inpPass">รหัสผ่าน</label>
-          <input type="password" id="inpPass" placeholder="กรอกรหัสผ่าน" />
+          <div class="password-wrapper">
+            <input
+              type="password"
+              id="inpPass"
+              class="login-input"
+              placeholder="กรอกรหัสผ่าน"
+            />
+            <i
+              data-lucide="eye"
+              id="togglePassword"
+              class="eye-icon"
+              onclick="togglePasswordVisibility()"
+            ></i>
+          </div>
         </div>
+
+        <div class="remember-group">
+          <input type="checkbox" id="chkRemember" />
+          <label for="chkRemember">จดจำการเข้าระบบ</label>
+        </div>
+
         <button
           class="btn btn-primary btn-full"
           onclick="doLogin()"
@@ -67,7 +88,7 @@
             ></i>
           </div>
           <div class="brand-text">
-            <h1>Alumni Hub</h1>
+            <h1>ET PIM</h1>
             <p>System Management</p>
           </div>
         </div>
@@ -179,43 +200,6 @@
                   </div>
                 </div>
                 <div class="panel-section">
-                  <div
-                    class="menu-item"
-                    onclick="
-                      closeAllPanels();
-                      navTo('dash');
-                    "
-                  >
-                    <i
-                      data-lucide="layout-dashboard"
-                      style="
-                        width: 18px;
-                        height: 18px;
-                        color: var(--text-muted);
-                      "
-                    ></i>
-                    ภาพรวมระบบ
-                  </div>
-                  <div
-                    class="menu-item"
-                    onclick="
-                      closeAllPanels();
-                      navTo('students');
-                    "
-                  >
-                    <i
-                      data-lucide="users"
-                      style="
-                        width: 18px;
-                        height: 18px;
-                        color: var(--text-muted);
-                      "
-                    ></i>
-                    ฐานข้อมูลศิษย์เก่า
-                  </div>
-                </div>
-                <div class="panel-divider"></div>
-                <div class="panel-section">
                   <div class="menu-item danger" onclick="doLogout()">
                     <i
                       data-lucide="log-out"
@@ -246,6 +230,39 @@
             overflow: hidden;
           "
         >
+        <div id="pageJobs" class="hidden fade-in" style="padding: 28px; max-width: 1600px; margin: 0 auto; width: 100%; height: calc(100vh - 76px); overflow-y: auto;">
+          <div class="card" style="box-shadow: 0 4px 20px rgba(0,0,0,0.05);">
+            <div class="card-header" style="display:flex; justify-content:space-between; align-items:center; background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%); color:#fff; border-radius: 16px 16px 0 0;">
+              <div style="font-size:18px; font-weight:700; display:flex; align-items:center; gap:10px;">
+                <i data-lucide="briefcase" style="width:24px; height:24px;"></i> 
+                ความต้องการบุคลากร / ตำแหน่งงานที่เปิดรับ
+              </div>
+              <button class="btn" style="background:#fff; color:var(--primary); box-shadow: 0 2px 10px rgba(0,0,0,0.1);" onclick="openAddJobModal()">
+                <i data-lucide="plus-circle" style="width:18px;"></i> เพิ่มตำแหน่งงาน
+              </button>
+            </div>
+            <div class="card-body" style="padding: 0;">
+              <div class="table-wrap" style="border:none; border-radius:0 0 16px 16px; box-shadow:none;">
+                <table>
+                  <thead>
+                    <tr style="background:var(--bg-hover);">
+                      <th>ชื่อบริษัท / องค์กร</th>
+                      <th>ตำแหน่งที่เปิดรับ</th>
+                      <th style="text-align:center;">จำนวน (อัตรา)</th>
+                      <th>เงินเดือน / รายละเอียด</th>
+                      <th style="width:120px; text-align:center;">จัดการ</th>
+                    </tr>
+                  </thead>
+                  <tbody id="jobsTbody"></tbody>
+                </table>
+                <div id="jobsEmpty" class="empty-state hidden" style="padding:60px 20px;">
+                  <i data-lucide="building" class="empty-icon" style="width:64px;height:64px;color:#cbd5e1;margin-bottom:16px;"></i>
+                  <div style="font-size:16px;">ยังไม่มีข้อมูลตำแหน่งงานที่เปิดรับ</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
           <div class="filter-bar">
             <div>
               <input
@@ -1208,6 +1225,9 @@
     <script src="https://cdn.jsdelivr.net/npm/lucide@latest/dist/umd/lucide.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js@latest/dist/chart.umd.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/fuse.js@6.6.2"></script>
+    
     <script src="alumni.js"></script>
     <script
       async
